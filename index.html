@@ -7,11 +7,12 @@
   <meta name="description" content="MARCH converts plain English into working N8N automation workflows. No JSON editing. No node-wiring. Just describe what you want automated." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Figtree:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+      /* Base Colors */
       --coral: #D85A30;
       --coral-dark: #B84820;
       --coral-light: #FAECE7;
@@ -22,9 +23,20 @@
       --cream-dark: #F0EAE0;
       --white: #FFFFFF;
       --green: #639922;
-      --mono: 'DM Mono', monospace;
-      --serif: 'Instrument Serif', serif;
-      --sans: 'DM Sans', sans-serif;
+
+      /* Editor Syntax Colors (Adapted for Light Theme) */
+      --string: #639922; 
+      --comment: var(--ink-light);
+      --key: #0369A1; 
+      --number: #D97706; 
+      --bool: #7E22CE; 
+      --type: #C026D3; 
+      --brace: var(--coral);
+      --id: var(--ink-mid);
+
+      --mono: 'JetBrains Mono', monospace;
+      --serif: 'Fraunces', serif;
+      --sans: 'Figtree', sans-serif;
     }
 
     html { scroll-behavior: smooth; }
@@ -50,7 +62,7 @@
       z-index: 0;
     }
 
-    /* nav */
+    /* ── NAV ── */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -58,100 +70,143 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 40px;
+      padding: 0 40px;
+      height: 56px;
       background: rgba(250,247,242,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(216,90,48,0.1);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--cream-dark);
     }
 
     .nav-logo {
       font-family: var(--mono);
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       color: var(--ink);
       text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .nav-logo span { color: var(--coral); }
+    .nav-logo-icon {
+      width: 26px;
+      height: 26px;
+      background: var(--coral);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
     .nav-tag {
       font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-light);
-      letter-spacing: 0.05em;
-      background: var(--cream-dark);
+      font-size: 10px;
+      color: var(--coral);
+      letter-spacing: 0.1em;
+      background: var(--coral-light);
       padding: 4px 10px;
       border-radius: 20px;
       border: 1px solid rgba(216,90,48,0.15);
+      text-transform: uppercase;
     }
 
-    /* hero */
+    /* ── HERO ── */
     main {
       position: relative;
       z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
       min-height: 100vh;
+      align-items: center;
+      padding-top: 56px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero-left {
+      padding: 80px 60px 80px 48px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 120px 24px 80px;
-      text-align: center;
+      align-items: flex-start;
     }
 
     .eyebrow {
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 10px;
+      letter-spacing: 0.14em;
       color: var(--coral);
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       opacity: 0;
       animation: fadeUp 0.6s ease forwards 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--coral);
+      flex-shrink: 0;
     }
 
     h1 {
       font-family: var(--serif);
-      font-size: clamp(42px, 7vw, 80px);
-      font-weight: 400;
+      font-size: clamp(38px, 4.5vw, 64px);
+      font-weight: 300;
       line-height: 1.1;
       color: var(--ink);
-      max-width: 760px;
       margin-bottom: 24px;
       opacity: 0;
       animation: fadeUp 0.7s ease forwards 0.2s;
+      font-variant-numeric: oldstyle-nums;
     }
 
     h1 em {
       font-style: italic;
       color: var(--coral);
+      font-weight: 300;
     }
 
     .subhead {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 300;
       color: var(--ink-mid);
-      max-width: 480px;
-      line-height: 1.7;
+      max-width: 400px;
+      line-height: 1.75;
       margin-bottom: 48px;
       opacity: 0;
       animation: fadeUp 0.7s ease forwards 0.35s;
     }
 
-    /* form */
+    /* ── FORM ── */
     .waitlist-form {
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
       opacity: 0;
       animation: fadeUp 0.7s ease forwards 0.5s;
     }
 
     .input-row {
       display: flex;
-      gap: 0;
       background: var(--white);
       border: 1.5px solid var(--ink);
-      border-radius: 4px;
+      border-radius: 6px;
       overflow: hidden;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
@@ -165,9 +220,9 @@
       flex: 1;
       border: none;
       outline: none;
-      padding: 14px 16px;
-      font-family: var(--sans);
-      font-size: 14px;
+      padding: 13px 16px;
+      font-family: var(--mono);
+      font-size: 13px;
       color: var(--ink);
       background: transparent;
     }
@@ -180,11 +235,11 @@
       background: var(--ink);
       color: var(--white);
       border: none;
-      padding: 14px 20px;
+      padding: 13px 20px;
       font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       cursor: pointer;
       transition: background 0.2s;
       white-space: nowrap;
@@ -193,156 +248,449 @@
     .input-row button:hover { background: var(--coral); }
 
     .form-note {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--ink-light);
       margin-top: 10px;
       font-family: var(--mono);
     }
 
-    /* success state */
+    /* success */
     .success-msg {
       display: none;
       align-items: center;
       gap: 10px;
       background: var(--white);
       border: 1.5px solid var(--green);
-      border-radius: 4px;
-      padding: 14px 20px;
+      border-radius: 6px;
+      padding: 13px 18px;
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 12px;
       color: var(--green);
       box-shadow: 4px 4px 0 rgba(99,153,34,0.2);
     }
 
     .success-msg.show { display: flex; }
 
-    /* how it works */
-    .how {
+    /* ── EDITOR PANEL ── */
+    .hero-right {
+      height: 100vh;
+      position: sticky;
+      top: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 48px 40px 0;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards 0.4s;
+    }
+
+    .editor-window {
+      width: 100%;
+      max-width: 560px;
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(26,20,16,0.05),
+        0 32px 80px rgba(26,20,16,0.08),
+        0 0 60px rgba(216,90,48,0.06);
+    }
+
+    /* window chrome */
+    .editor-chrome {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--cream);
+      border-bottom: 1px solid var(--cream-dark);
+      gap: 12px;
+    }
+
+    .chrome-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chrome-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .chrome-dots span:nth-child(1) { background: #FF5F57; }
+    .chrome-dots span:nth-child(2) { background: #FFBD2E; }
+    .chrome-dots span:nth-child(3) { background: #28C840; }
+
+    .chrome-tab {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-light);
+      background: var(--cream);
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 4px 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .chrome-tab.active {
+      color: var(--ink);
+      background: var(--white);
+      border-color: var(--cream-dark);
+    }
+
+    .chrome-lang {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-light);
+      letter-spacing: 0.08em;
+    }
+
+    /* editor body */
+    .editor-body {
+      display: flex;
+      overflow: hidden;
+      max-height: 480px;
+    }
+
+    .line-numbers {
+      padding: 20px 0;
+      min-width: 44px;
+      text-align: right;
+      background: var(--cream);
+      border-right: 1px solid var(--cream-dark);
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .line-numbers span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-light);
+      padding: 0 12px;
+      line-height: 22px;
+      letter-spacing: 0;
+    }
+
+    .line-numbers span.active-line {
+      color: var(--coral-dark);
+    }
+
+    .code-area {
+      padding: 20px 20px 20px 16px;
+      overflow: auto;
+      flex: 1;
+    }
+
+    .code-area::-webkit-scrollbar { width: 4px; height: 4px; }
+    .code-area::-webkit-scrollbar-track { background: transparent; }
+    .code-area::-webkit-scrollbar-thumb { background: var(--cream-dark); border-radius: 2px; }
+
+    pre {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 22px;
+      color: var(--ink);
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    /* syntax tokens */
+    .t-brace   { color: var(--brace); }
+    .t-key     { color: var(--key); }
+    .t-str     { color: var(--string); }
+    .t-num     { color: var(--number); }
+    .t-bool    { color: var(--bool); }
+    .t-comment { color: var(--comment); font-style: italic; }
+    .t-type    { color: var(--type); }
+    .t-id      { color: var(--id); }
+
+    /* cursor blink */
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: var(--coral);
+      vertical-align: middle;
+      margin-left: 1px;
+      animation: blink 1.1s step-end infinite;
+    }
+
+    /* editor status bar */
+    .editor-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 16px;
+      background: var(--coral);
+      gap: 12px;
+    }
+
+    .status-item {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--white);
+      opacity: 0.6;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-section {
       position: relative;
       z-index: 1;
-      max-width: 680px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 24px 100px;
+      padding: 80px 48px 100px;
       opacity: 0;
-      animation: fadeUp 0.7s ease forwards 0.7s;
+      animation: fadeUp 0.7s ease forwards 0.9s;
+    }
+
+    .how-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
     }
 
     .how-label {
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.1em;
+      font-size: 10px;
+      letter-spacing: 0.14em;
       color: var(--ink-light);
       text-transform: uppercase;
-      text-align: center;
-      margin-bottom: 32px;
+    }
+
+    .how-line {
+      flex: 1;
+      height: 1px;
+      background: var(--cream-dark);
     }
 
     .steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1px;
-      background: rgba(26,20,16,0.1);
-      border: 1px solid rgba(26,20,16,0.1);
-      border-radius: 6px;
+      background: var(--cream-dark);
+      border: 1px solid var(--cream-dark);
+      border-radius: 8px;
       overflow: hidden;
     }
 
     .step {
-      background: var(--cream);
-      padding: 24px 20px;
-      text-align: left;
+      background: var(--white);
+      padding: 28px 24px;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .step:hover { background: var(--cream); }
+
+    .step::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: transparent;
+      transition: background 0.2s;
+    }
+
+    .step:hover::after {
+      background: var(--coral);
     }
 
     .step-num {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10px;
       color: var(--coral);
-      margin-bottom: 10px;
-      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      letter-spacing: 0.1em;
     }
 
     .step-title {
       font-family: var(--serif);
-      font-size: 17px;
+      font-size: 20px;
+      font-weight: 300;
       color: var(--ink);
       line-height: 1.3;
+      margin-bottom: 6px;
     }
 
-    /* footer */
+    .step-desc {
+      font-size: 13px;
+      color: var(--ink-mid);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
     footer {
       position: relative;
       z-index: 1;
       text-align: center;
       padding: 24px;
-      border-top: 1px solid rgba(26,20,16,0.08);
+      border-top: 1px solid var(--cream-dark);
       font-family: var(--mono);
       font-size: 11px;
       color: var(--ink-light);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
     }
 
-    /* animations */
+    /* ── ANIMATIONS ── */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* mobile */
-    @media (max-width: 600px) {
-      nav { padding: 16px 20px; }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%        { opacity: 0; }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+
+      main {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-left {
+        padding: 80px 24px 40px;
+        align-items: center;
+        text-align: center;
+      }
+
+      .eyebrow::before { display: none; }
+      .subhead { max-width: 100%; }
+
+      .hero-right {
+        position: relative;
+        top: 0;
+        height: auto;
+        padding: 0 24px 60px;
+        justify-content: center;
+      }
+
+      .editor-window { max-width: 100%; }
       .steps { grid-template-columns: 1fr; }
-      .input-row { flex-direction: column; border-radius: 6px; }
-      .input-row button { border-radius: 0; padding: 14px; }
+
+      .how-section { padding: 60px 24px 80px; }
+    }
+
+    @media (max-width: 500px) {
+      .input-row { flex-direction: column; }
+      .input-row button { text-align: center; border-radius: 0; }
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <a class="nav-logo" href="/"><span>M</span>ARCH</a>
-    <span class="nav-tag">coming soon</span>
+    <a class="nav-logo" href="/">
+      <span class="nav-logo-icon">M</span>
+      ARCH
+    </a>
+    <div class="nav-right">
+      <span class="nav-tag">coming soon</span>
+    </div>
   </nav>
 
   <main>
-    <p class="eyebrow">N8N workflow builder for self-hosters</p>
+    <div class="hero-left">
+      <p class="eyebrow">N8N workflow builder for self-hosters</p>
 
-    <h1>Describe the work.<br><em>Watch it build.</em></h1>
+      <h1>Describe the work.<br><em>Watch it build.</em></h1>
 
-    <p class="subhead">
-      Type what you want automated. MARCH generates a validated N8N workflow JSON and hands it back — ready to import into your local or self-hosted N8N instance.
-    </p>
+      <p class="subhead">
+        Type what you want automated. MARCH generates a validated N8N workflow JSON and hands it back — ready to import into your local or self-hosted N8N instance.
+      </p>
 
-    <div class="waitlist-form">
-      <form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="wl-form">
-        <input type="hidden" name="form-name" value="waitlist" />
-        <p style="display:none"><input name="bot-field" /></p>
-        <div class="input-row">
-          <input type="email" name="email" placeholder="your@email.com" required autocomplete="email" />
-          <button type="submit">JOIN WAITLIST →</button>
+      <div class="waitlist-form">
+        <form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="wl-form">
+          <input type="hidden" name="form-name" value="waitlist" />
+          <p style="display:none"><input name="bot-field" /></p>
+          <div class="input-row">
+            <input type="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+            <button type="submit">JOIN WAITLIST →</button>
+          </div>
+        </form>
+        <div class="success-msg" id="success-msg">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#639922"/><path d="M4.5 8l2.5 2.5 4.5-5" stroke="#639922" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          You're on the list. We'll be in touch.
         </div>
-      </form>
-      <div class="success-msg" id="success-msg">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#639922"/><path d="M4.5 8l2.5 2.5 4.5-5" stroke="#639922" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        You're on the list. We'll be in touch.
+        <p class="form-note">// no spam — just a launch ping when MARCH ships</p>
       </div>
-      <p class="form-note">No spam. Just a launch email when MARCH is ready.</p>
+    </div>
+
+    <div class="hero-right">
+      <div class="editor-window">
+        <div class="editor-chrome">
+          <div class="chrome-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="chrome-tab active">workflow.json</span>
+          <span class="chrome-tab">output.log</span>
+          <span class="chrome-lang">JSON</span>
+        </div>
+
+        <div class="editor-body">
+          <div class="line-numbers" id="line-numbers">
+            <!-- generated by JS -->
+          </div>
+          <div class="code-area">
+            <pre id="code-output"></pre>
+          </div>
+        </div>
+
+        <div class="editor-status">
+          <span class="status-item">
+            <span class="status-dot"></span>
+            MARCH — generating workflow
+          </span>
+          <span class="status-item">Ln 1, Col 1</span>
+          <span class="status-item">UTF-8</span>
+        </div>
+      </div>
     </div>
   </main>
 
-  <div class="how">
-    <p class="how-label">How it works</p>
+  <div class="how-section">
+    <div class="how-header">
+      <span class="how-label">How it works</span>
+      <div class="how-line"></div>
+    </div>
     <div class="steps">
       <div class="step">
         <p class="step-num">01 —</p>
         <p class="step-title">Describe it</p>
+        <p class="step-desc">Plain English. Tell MARCH what to automate — triggers, actions, conditions.</p>
       </div>
       <div class="step">
         <p class="step-num">02 —</p>
         <p class="step-title">Watch MARCH work</p>
+        <p class="step-desc">The workflow JSON builds live in the editor. Validated, structured, ready.</p>
       </div>
       <div class="step">
         <p class="step-num">03 —</p>
         <p class="step-title">Import &amp; activate</p>
+        <p class="step-desc">Copy to your N8N instance. One click to import. Done.</p>
       </div>
     </div>
   </div>
@@ -352,6 +700,7 @@
   </footer>
 
   <script>
+    /* ── waitlist form ── */
     const form = document.getElementById('wl-form');
     const successMsg = document.getElementById('success-msg');
 
@@ -370,6 +719,111 @@
         form.querySelector('button').textContent = 'TRY AGAIN →';
       }
     });
+
+    /* ── code editor animation ── */
+    const codeOutput = document.getElementById('code-output');
+    const lineNumbersEl = document.getElementById('line-numbers');
+
+    const K = (s) => `<span class="t-key">${s}</span>`;
+    const S = (s) => `<span class="t-str">${s}</span>`;
+    const N = (s) => `<span class="t-num">${s}</span>`;
+    const B = (s) => `<span class="t-bool">${s}</span>`;
+    const T = (s) => `<span class="t-type">${s}</span>`;
+    const C = (s) => `<span class="t-comment">${s}</span>`;
+    const BR = (s) => `<span class="t-brace">${s}</span>`;
+
+    const lines = [
+      `${BR('{')}`,
+      `  ${K('"name"')}: ${S('"Send Slack alert on new GitHub issue"')},`,
+      `  ${K('"active"')}: ${B('true')},`,
+      `  ${K('"nodes"')}: ${BR('[')}`,
+      `    ${BR('{')}`,
+      `      ${K('"id"')}: ${S('"node_01"')},`,
+      `      ${K('"type"')}: ${T('"n8n-nodes-base.githubTrigger"')},`,
+      `      ${K('"name"')}: ${S('"GitHub Trigger"')},`,
+      `      ${K('"parameters"')}: ${BR('{')}`,
+      `        ${K('"owner"')}: ${S('"your-org"')},`,
+      `        ${K('"repository"')}: ${S('"main-repo"')},`,
+      `        ${K('"events"')}: ${BR('[')} ${S('"issues"')} ${BR(']')}`,
+      `      ${BR('}')},`,
+      `      ${K('"position"')}: ${BR('[')} ${N('100')}, ${N('200')} ${BR(']')}`,
+      `    ${BR('}')},`,
+      `    ${BR('{')}`,
+      `      ${K('"id"')}: ${S('"node_02"')},`,
+      `      ${K('"type"')}: ${T('"n8n-nodes-base.slack"')},`,
+      `      ${K('"name"')}: ${S('"Post to Slack"')},`,
+      `      ${K('"parameters"')}: ${BR('{')}`,
+      `        ${K('"channel"')}: ${S('"#engineering"')},`,
+      `        ${K('"text"')}: ${S('"🔔 New issue: {{ $json.title }}"')}`,
+      `      ${BR('}')}`,
+      `    ${BR('}')}`,
+      `  ${BR(']')},`,
+      `  ${K('"connections"')}: ${BR('{')}`,
+      `    ${K('"GitHub Trigger"')}: ${BR('{')}`,
+      `      ${K('"main"')}: ${BR('[')} ${BR('[')}`,
+      `        ${BR('{')} ${K('"node"')}: ${S('"Post to Slack"')}, ${K('"type"')}: ${S('"main"')}, ${K('"index"')}: ${N('0')} ${BR('}')}`,
+      `      ${BR(']')} ${BR(']')}`,
+      `    ${BR('}')}`,
+      `  ${BR('}')},`,
+      `  ${C('// Generated by MARCH · getmar.ch')}`,
+      `  ${K('"meta"')}: ${BR('{')} ${K('"version"')}: ${S('"1.0"')} ${BR('}')}`,
+      `${BR('}')}`,
+    ];
+
+    let currentLine = 0;
+    let charIndex = 0;
+    let rendered = [];
+    let isPaused = false;
+
+    function renderLineNumbers() {
+      lineNumbersEl.innerHTML = '';
+      const total = Math.max(rendered.length, 1);
+      for (let i = 1; i <= total; i++) {
+        const s = document.createElement('span');
+        s.textContent = i;
+        if (i === rendered.length) s.classList.add('active-line');
+        lineNumbersEl.appendChild(s);
+      }
+    }
+
+    function typeLine() {
+      if (currentLine >= lines.length) {
+        // done — blink cursor then stop
+        codeOutput.innerHTML = rendered.join('\n') + '\n';
+        renderLineNumbers();
+        return;
+      }
+
+      const rawLine = lines[currentLine];
+
+      // strip html tags to get visual length
+      const stripped = rawLine.replace(/<[^>]+>/g, '');
+
+      if (charIndex === 0) {
+        rendered.push('');
+      }
+
+      // reveal full line instantly (with syntax highlighting), then pause
+      rendered[currentLine] = rawLine + '<span class="cursor"></span>';
+      codeOutput.innerHTML = rendered.join('\n');
+      renderLineNumbers();
+
+      // scroll code area to bottom
+      const codeArea = codeOutput.parentElement;
+      codeArea.scrollTop = codeArea.scrollHeight;
+
+      charIndex = stripped.length;
+
+      setTimeout(() => {
+        rendered[currentLine] = rawLine;
+        currentLine++;
+        charIndex = 0;
+        setTimeout(typeLine, 60 + Math.random() * 60);
+      }, 40 + Math.random() * 50);
+    }
+
+    // start after a short delay
+    setTimeout(typeLine, 900);
   </script>
 
 </body>
